@@ -72,6 +72,7 @@
 
 
 
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,7 +84,7 @@
       "url": "https://roboflow.com",
       "description": "Roboflow builds computer vision infrastructure and tools for training and deploying vision AI models.",
       "foundingDate": "2019",
-      "logo": "../../assets/logo-trackers-violet.svg",
+      "logo": "https://trackers.roboflow.com/latest/assets/logo-trackers-violet.svg",
       "sameAs": [
         "https://github.com/roboflow",
         "https://twitter.com/roboflow",
@@ -107,6 +108,8 @@
       "downloadUrl": "https://pypi.org/project/trackers/",
       "codeRepository": "https://github.com/roboflow/trackers",
       "programmingLanguage": "Python",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "softwareVersion": "2.7.1",
       "author": {
         "@id": "https://roboflow.com/#organization"
       },
@@ -135,10 +138,6 @@
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://trackers.roboflow.com/latest/api/evals/"
-  },
-  "image": {
-    "@type": "ImageObject",
-    "url": "https://trackers.roboflow.com/latest/assets/logo-trackers-violet.svg"
   },
   "author": {
     "@type": "Organization",
@@ -171,6 +170,27 @@
 
 
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://trackers.roboflow.com/latest/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Evals",
+      "item": "https://trackers.roboflow.com/latest/api/evals/"
+    }
+  ]
+}
+</script>
 
 
 
@@ -1108,6 +1128,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/reid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReID Appearance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1726,6 +1774,34 @@
     
   
     Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReID
   
 
     
@@ -2833,7 +2909,8 @@ Defaults to "mot17".</p>
             <td>
               <div class="doc-md-description">
                 <p><code>SequenceResult</code> with <code>CLEAR</code>, <code>HOTA</code>, and/or <code>Identity</code> populated based
-on <code>metrics</code>.</p>
+on <code>metrics</code>. Its <code>sequence</code> is named after <code>&lt;seq&gt;</code> for the MOT layout <code>&lt;seq&gt;/gt/gt.txt</code>,
+otherwise after the ground-truth file stem.</p>
               </div>
             </td>
           </tr>
@@ -2866,8 +2943,9 @@ on <code>metrics</code>.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If an unsupported metric family is requested, or if <code>class_config</code> is neither a supported
-preset name nor a <code>MOTClassConfig</code>.</p>
+                <p>If an unsupported metric family is requested, if <code>class_config</code> is neither a supported
+preset name nor a <code>MOTClassConfig</code>, or if a ground-truth row not marked ignored has a class below 1
+that <code>class_config</code> does not name.</p>
               </div>
             </td>
           </tr>
@@ -2879,7 +2957,7 @@ preset name nor a <code>MOTClassConfig</code>.</p>
     <div class="language-pycon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">trackers.eval</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate_mot_sequence</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt;</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">evaluate_mot_sequence</span><span class="p">(</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>    <span class="n">gt_path</span><span class="o">=</span><span class="s2">&quot;data/gt/MOT17-02/gt.txt&quot;</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>    <span class="n">gt_path</span><span class="o">=</span><span class="s2">&quot;data/MOT17-02/gt/gt.txt&quot;</span><span class="p">,</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span>    <span class="n">tracker_path</span><span class="o">=</span><span class="s2">&quot;data/trackers/MOT17-02.txt&quot;</span><span class="p">,</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">... </span>    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;CLEAR&quot;</span><span class="p">,</span> <span class="s2">&quot;HOTA&quot;</span><span class="p">,</span> <span class="s2">&quot;Identity&quot;</span><span class="p">],</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gp">... </span><span class="p">)</span>
@@ -3015,7 +3093,7 @@ parent of the sequence folders (MOT layout) or sequence files
             <td>
               <div class="doc-md-description">
                 <p>Optional sequence map. If provided, only those sequences are
-evaluated.</p>
+evaluated, and their ground-truth files guide layout detection.</p>
               </div>
             </td>
             <td>
@@ -3129,8 +3207,9 @@ Defaults to "mot17".</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If no sequences are found, if an unsupported metric family is requested, or if <code>class_config</code>
-is neither a supported preset name nor a <code>MOTClassConfig</code>.</p>
+                <p>If no sequences are found, if an unsupported metric family is requested, if <code>class_config</code>
+is neither a supported preset name nor a <code>MOTClassConfig</code>, or if a ground-truth row not marked ignored
+has a class below 1 that <code>class_config</code> does not name.</p>
               </div>
             </td>
           </tr>
@@ -3541,6 +3620,30 @@ metrics.</p>
     </table>
 
 
+<p><span class="doc-section-title">Warns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>UserWarning</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If requested columns have no computed value. Invalid columns are skipped;
+if none remain, the default columns are shown.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
     </div>
 
 </div>
@@ -3897,6 +4000,30 @@ metrics.</p>
             <td>
               <div class="doc-md-description">
                 <p>Formatted table string.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Warns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>UserWarning</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If requested columns have no computed value. Invalid columns are skipped;
+if none remain, the default columns are shown.</p>
               </div>
             </td>
           </tr>
@@ -5328,6 +5455,8 @@ to the wrong global ID.</p>
         <script src="../../javascripts/cli_builder_framework.js"></script>
       
         <script src="../../javascripts/command_builder.js"></script>
+      
+        <script src="../../javascripts/grouped_tables.js"></script>
       
     
   </body>
